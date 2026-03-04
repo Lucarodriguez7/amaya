@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import rawData from '../data/properties.json';
 
 export default function Home() {
   const [featuredProperties, setFeaturedProperties] = useState([]);
@@ -18,12 +19,13 @@ export default function Home() {
     zone: 'Todas',
   });
 
-  useEffect(() => {
-    fetch('/api/properties/featured')
-      .then(res => res.json())
-      .then(data => setFeaturedProperties(data))
-      .catch(err => console.error('Error fetching featured properties:', err));
-  }, []);
+useEffect(() => {
+  const featured = rawData.properties.filter(
+    (property: any) => property.featured
+  );
+
+  setFeaturedProperties(featured);
+}, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +52,7 @@ export default function Home() {
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20" data-aos="fade-up">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
-            Encuentra tu próxima <br className="hidden md:block" /> propiedad en Buenos Aires
+            Encontrá tu próxima <br className="hidden md:block" /> propiedad
           </h1>
           <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
             Inmobiliaria Amaya, especialistas en venta y alquiler de propiedades premium.
@@ -72,61 +74,86 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Buscador Inteligente */}
-      <section className="relative z-20 -mt-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="fade-up" data-aos-delay="200">
-        <div className="bg-white p-6 md:p-8 shadow-2xl rounded-sm border border-gray-100">
-          <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Operación</label>
-              <select 
-                className="w-full border-b-2 border-gray-200 py-2 focus:border-secondary focus:outline-none bg-transparent text-primary"
-                value={searchParams.operation}
-                onChange={(e) => setSearchParams({...searchParams, operation: e.target.value})}
-              >
-                <option value="Todos">Comprar / Alquilar</option>
-                <option value="Venta">Venta</option>
-                <option value="Alquiler">Alquiler</option>
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tipo</label>
-              <select 
-                className="w-full border-b-2 border-gray-200 py-2 focus:border-secondary focus:outline-none bg-transparent text-primary"
-                value={searchParams.type}
-                onChange={(e) => setSearchParams({...searchParams, type: e.target.value})}
-              >
-                <option value="Todos">Todos</option>
-                <option value="Casa">Casa</option>
-                <option value="Departamento">Departamento</option>
-                <option value="Oficina">Oficina</option>
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Zona</label>
-              <select 
-                className="w-full border-b-2 border-gray-200 py-2 focus:border-secondary focus:outline-none bg-transparent text-primary"
-                value={searchParams.zone}
-                onChange={(e) => setSearchParams({...searchParams, zone: e.target.value})}
-              >
-                <option value="Todas">Todas las zonas</option>
-                <option value="Palermo">Palermo</option>
-                <option value="Recoleta">Recoleta</option>
-                <option value="Belgrano R">Belgrano R</option>
-                <option value="Nordelta">Nordelta</option>
-                <option value="San Telmo">San Telmo</option>
-                <option value="Centro">Centro</option>
-              </select>
-            </div>
-            <button 
-              type="submit" 
-              className="bg-primary hover:bg-gray-900 text-white py-3 px-6 rounded-sm flex items-center justify-center gap-2 uppercase tracking-widest text-sm font-semibold transition-colors mt-4 md:mt-0"
-            >
-              <Search size={18} />
-              Buscar
-            </button>
-          </form>
-        </div>
-      </section>
+      {/* 2. Buscador Inteligente - Premium Glass */}
+<section 
+  className="relative z-20 -mt-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
+  data-aos="fade-up"
+  data-aos-delay="200"
+>
+  <div className="bg-black/40 backdrop-blur-xl p-6 md:p-10 shadow-[0_25px_80px_rgba(0,0,0,0.45)] rounded-2xl border border-white/10 transition-all duration-500 hover:shadow-[0_35px_100px_rgba(0,0,0,0.65)]">
+
+    <form 
+      onSubmit={handleSearch} 
+      className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end"
+    >
+
+      {/* Operación */}
+      <div className="space-y-2">
+        <label className="text-xs font-semibold text-white/60 uppercase tracking-[0.2em]">
+          Operación
+        </label>
+        <select 
+          className="w-full border-b border-white/20 py-3 bg-transparent text-white focus:border-white focus:outline-none transition-all duration-300 hover:border-white/40"
+          value={searchParams.operation}
+          onChange={(e) => setSearchParams({...searchParams, operation: e.target.value})}
+        >
+          <option className="text-black" value="Todos">Comprar / Alquilar</option>
+          <option className="text-black" value="Venta">Venta</option>
+          <option className="text-black" value="Alquiler">Alquiler</option>
+        </select>
+      </div>
+
+      {/* Tipo */}
+      <div className="space-y-2">
+        <label className="text-xs font-semibold text-white/60 uppercase tracking-[0.2em]">
+          Tipo
+        </label>
+        <select 
+          className="w-full border-b border-white/20 py-3 bg-transparent text-white focus:border-white focus:outline-none transition-all duration-300 hover:border-white/40"
+          value={searchParams.type}
+          onChange={(e) => setSearchParams({...searchParams, type: e.target.value})}
+        >
+          <option className="text-black" value="Todos">Todos</option>
+          <option className="text-black" value="Casa">Casa</option>
+          <option className="text-black" value="Departamento">Departamento</option>
+          <option className="text-black" value="Oficina">Oficina</option>
+          <option className="text-black" value="Lote">Lote</option>
+        </select>
+      </div>
+
+      {/* Zona - Córdoba */}
+      <div className="space-y-2">
+        <label className="text-xs font-semibold text-white/60 uppercase tracking-[0.2em]">
+          Zona
+        </label>
+        <select 
+          className="w-full border-b border-white/20 py-3 bg-transparent text-white focus:border-white focus:outline-none transition-all duration-300 hover:border-white/40"
+          value={searchParams.zone}
+          onChange={(e) => setSearchParams({...searchParams, zone: e.target.value})}
+        >
+          <option className="text-black" value="Todas">Todas las zonas</option>
+          <option className="text-black" value="Las Acacias">Las Acacias</option>
+          <option className="text-black" value="Nueva Córdoba">Nueva Córdoba</option>
+          <option className="text-black" value="Cerro de las Rosas">Cerro de las Rosas</option>
+          <option className="text-black" value="Villa Belgrano">Villa Belgrano</option>
+          <option className="text-black" value="General Paz">General Paz</option>
+          <option className="text-black" value="Alta Córdoba">Alta Córdoba</option>
+          <option className="text-black" value="Manantiales">Manantiales</option>
+        </select>
+      </div>
+
+      {/* Botón */}
+      <button 
+        type="submit" 
+        className="bg-white text-black py-3 px-8 rounded-full flex items-center justify-center gap-2 uppercase tracking-[0.25em] text-xs font-bold transition-all duration-300 hover:bg-gray-200 hover:shadow-xl hover:-translate-y-1 mt-4 md:mt-0"
+      >
+        <Search size={18} />
+        Buscar
+      </button>
+
+    </form>
+  </div>
+</section>
 
       {/* 3. Propiedades Destacadas */}
 <section className="py-24 bg-gray-50">

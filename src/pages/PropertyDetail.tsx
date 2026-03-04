@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import rawData from '../data/properties.json';
 import {
   MapPin,
   BedDouble,
@@ -19,7 +20,6 @@ import {
 export default function PropertyDetail() {
   const { id } = useParams();
   const [property, setProperty] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
@@ -27,30 +27,22 @@ export default function PropertyDetail() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    fetch(`/api/properties/${id}`)
-      .then(res => res.json())
-      .then(data => {
-        setProperty(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Error fetching property:', err);
-        setLoading(false);
-      });
-  }, [id]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex justify-center items-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-secondary"></div>
-      </div>
+    const propertiesData = rawData.properties;
+
+    const foundProperty = propertiesData.find(
+      (p: any) => String(p.id) === String(id)
     );
-  }
+
+    setProperty(foundProperty || null);
+  }, [id]);
 
   if (!property) {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center bg-gray-50 pt-20">
-        <h2 className="text-2xl font-bold text-primary mb-4">Propiedad no encontrada</h2>
+        <h2 className="text-2xl font-bold text-primary mb-4">
+          Propiedad no encontrada
+        </h2>
         <Link to="/propiedades" className="text-secondary hover:underline">
           Volver al catálogo
         </Link>
@@ -109,12 +101,13 @@ export default function PropertyDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Back Button */}
-          <div className="mb-6" data-aos="fade-in">
+          <div className="mb-6">
             <Link
               to="/propiedades"
               className="inline-flex items-center text-gray-500 hover:text-primary transition-colors font-medium text-sm uppercase tracking-wider"
             >
-              <ArrowLeft size={16} className="mr-2" /> Volver a propiedades
+              <ArrowLeft size={16} className="mr-2" />
+              Volver a propiedades
             </Link>
           </div>
 
@@ -193,7 +186,9 @@ export default function PropertyDetail() {
 
               {/* INFO PROPIEDAD */}
               <div className="bg-white p-8 rounded-sm shadow-sm border border-gray-100">
-                <h1 className="text-3xl font-bold text-primary mb-2">{property.title}</h1>
+                <h1 className="text-3xl font-bold text-primary mb-2">
+                  {property.title}
+                </h1>
 
                 <div className="flex items-center text-gray-500 mb-4">
                   <MapPin size={18} className="mr-2 text-secondary" />
@@ -212,7 +207,9 @@ export default function PropertyDetail() {
                 </div>
 
                 <h3 className="text-xl font-bold mb-4">Descripción</h3>
-                <p className="text-gray-600 whitespace-pre-line">{property.description}</p>
+                <p className="text-gray-600 whitespace-pre-line">
+                  {property.description}
+                </p>
               </div>
             </div>
 
@@ -227,21 +224,22 @@ export default function PropertyDetail() {
                 </button>
               </div>
 
-             <div className="bg-white p-6 rounded-sm shadow-sm border sticky top-28">
-  <h3 className="text-xl font-bold mb-6">Consultar por esta propiedad</h3>
+              <div className="bg-white p-6 rounded-sm shadow-sm border sticky top-28">
+                <h3 className="text-xl font-bold mb-6">
+                  Consultar por esta propiedad
+                </h3>
 
-  <a
-    href={`https://wa.me/5493329615375?text=${encodeURIComponent(
-      `Hola, estoy interesado/a en la propiedad "${property.title}". ¿Podrían brindarme más información?`
-    )}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="w-full bg-[#25D366] text-white py-3 rounded-sm flex justify-center items-center gap-2 mb-3 font-semibold hover:opacity-90 transition"
-  >
-    <Phone />
-    WhatsApp
-  </a>
-</div>
+                <a
+                  href={`https://wa.me/5493329615375?text=${encodeURIComponent(
+                    `Hola, estoy interesado/a en la propiedad "${property.title}". ¿Podrían brindarme más información?`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-[#25D366] text-white py-3 rounded-sm flex justify-center items-center gap-2 mb-3 font-semibold hover:opacity-90 transition"
+                >
+                  <Phone />
+                  WhatsApp
+                </a>
 
                 <a
                   href="mailto:contacto@inmobiliariaamaya.com"
@@ -254,6 +252,7 @@ export default function PropertyDetail() {
 
           </div>
         </div>
+      </div>
     </>
   );
 }
@@ -263,7 +262,9 @@ function Feature({ icon, label, value }: any) {
     <div className="flex flex-col items-center bg-gray-50 p-4 rounded-sm">
       <div className="text-secondary mb-2">{icon}</div>
       <span className="text-xl font-bold">{value}</span>
-      <span className="text-xs uppercase tracking-wider text-gray-500 mt-1">{label}</span>
+      <span className="text-xs uppercase tracking-wider text-gray-500 mt-1">
+        {label}
+      </span>
     </div>
   );
 }

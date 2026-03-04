@@ -1,0 +1,185 @@
+{
+  "properties": [
+{
+  "id": "1",
+  "title": "Dúplex de Lujo en Barrio Las Acacias",
+  "type": "Casa",
+  "operation": "Venta",
+  "price": 80000,
+  "currency": "USD",
+  "location": {
+    "address": "Las Acacias 245",
+    "zone": "Barrio Las Acacias",
+    "city": "Mar del Plata"
+  },
+  "features": {
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 120,
+    "parking": 1
+  },
+  "images": [
+    "https://imgur.com/rKEBnz8.jpg",
+    "https://imgur.com/4JinPka.jpg",
+    "https://imgur.com/qYXgHZr.jpg",
+    "https://imgur.com/HO52w38.jpg",
+    "https://imgur.com/nDA3nrX.jpg",
+    "https://imgur.com/Br3cefC.jpg",
+    "https://imgur.com/EF4kC9q.jpg",
+    "https://imgur.com/jHS2sul.jpg",
+    "https://imgur.com/pI2mDE2.jpg"
+  ],
+  "description": "Moderno dúplex en excelente estado, listo para habitar. Cuenta con 2 habitaciones con placares embutidos y 2 baños totalmente renovados con sanitarios línea Ferrum, incluyendo baño principal con hidromasaje de 6 jets. Cocina equipada con amoblamiento Mosteiro con cierre suave, campana TST y horno Longvie. Pisos de porcelanato y madera de guayubira, climatización frío/calor y patio parquizado con cerco vivo.",
+  "featured": true
+},
+   {
+  "id": "2",
+  "title": "Casa en Venta en Boulevard Malabia",
+  "type": "Casa",
+  "operation": "Venta",
+  "price": 150000,
+  "currency": "USD",
+  "location": {
+    "address": "Boulevard Malabia 1200",
+    "zone": "Malabia",
+    "city": "Mar del Plata"
+  },
+  "features": {
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 500,
+    "parking": 3
+  },
+  "images": [
+    "https://imgur.com/Swq86dR.jpg",
+    "https://imgur.com/SnldmrF.jpg",
+    "https://imgur.com/0e6lFYH.jpg",
+    "https://imgur.com/XoKB6q9.jpg",
+    "https://imgur.com/xMzwBVs.jpg",
+    "https://imgur.com/LT9IUO8.jpg",
+    "https://imgur.com/3G0rPMS.jpg",
+    "https://imgur.com/NXHRM7P.jpg",
+    "https://imgur.com/BF9NMC5.jpg",
+    "https://imgur.com/kNkCdMx.jpg"
+  ],
+  "description": "¡Oportunidad única! Hermosa casa en excelente estado ubicada en Boulevard Malabia 1200. Implantada sobre lote de 10 metros de frente por 50 metros de fondo, ofrece amplios espacios y gran comodidad. Cuenta con 3 habitaciones (una en altillo), 2 baños completos, living con hogar, cocina independiente y comedor. Dispone de galería/quincho cerrado con parrilla, garage para 3 autos, amplio parque con pileta y pérgola con fogón. Propiedad con todos los servicios disponibles, ideal para quienes buscan espacio, tranquilidad y calidad de vida.",
+  "featured": true
+},
+    {
+  "id": "3",
+  "title": "Terreno en Barrio Privado Peuma",
+  "type": "Terreno",
+  "operation": "Venta",
+  "price": 32000,
+  "currency": "USD",
+  "location": {
+    "address": "Entre calle Roca y Juan XXIII",
+    "zone": "Barrio Privado Peuma / Abril",
+    "city": "Buenos Aires"
+  },
+  "features": {
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area": 515,
+    "parking": 0
+  },
+  "images": [
+    "https://imgur.com/giA1inC.jpg",
+    "https://imgur.com/XXIS7KG.jpg",
+    "https://imgur.com/AwfO5Ll.jpg"
+  ],
+  "description": "Terreno en venta en Barrio Privado Peuma / Abril, ubicado entre calle Roca y Juan XXIII. Lote de 12,33 metros de frente por 41,75 metros de fondo, con una superficie total aproximada de 514,80 m². Entrada principal sobre Ruta 41 con portón automático (control remoto y aplicación móvil), cámaras de seguridad y alarma vecinal. Cuenta con servicios de luz, agua y cloacas, alumbrado público y divisiones perimetrales con postes de quebracho y alambrado. Excelente oportunidad para construir en entorno seguro y consolidado.",
+  "featured": true
+},
+    {
+  "id": "4",
+  "title": "Dúplex en Venta Frente al Mar - Las Toninas",
+  "type": "Casa",
+  "operation": "Venta",
+  "price": 40000,
+  "currency": "USD",
+  "location": {
+    "address": "Avenida Costanera entre calles 40 y 42",
+    "zone": "Las Toninas",
+    "city": "Buenos Aires"
+  },
+  "features": {
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "area": 70,
+    "parking": 0
+  },
+  "images": [
+    "https://imgur.com/Flbuo6z.jpg",
+    "https://imgur.com/QeMAc53.jpg",
+    "https://imgur.com/V3Sks8R.jpg",
+    "https://imgur.com/uE09Pxh.jpg",
+    "https://imgur.com/Ffkw3PX.jpg",
+    "https://imgur.com/Uh5oMxt.jpg",
+    "https://imgur.com/cX00lUL.jpg",
+    "https://imgur.com/ISeECr6.jpg",
+    "https://imgur.com/E4PaMAq.jpg",
+    "https://imgur.com/jBrvP0g.jpg"
+  ],
+  "description": "Se vende dúplex en Las Toninas, Costa Atlántica Argentina, ubicado sobre Avenida Costanera frente al mar, dentro de complejo de varias unidades. Cuenta con 2 habitaciones (una con altillo adaptado como dormitorio), 1 baño, living, cocina comedor integrada, pequeño balcón al frente con vista a patio interno compartido y patio trasero con parrilla. Superficie cubierta aproximada de 70 m². No paga expensas y dispone de todos los servicios. Escritura inmediata. Se escuchan ofertas y se evalúa posible permuta por terreno en Baradero con diferencia.",
+  "featured": false
+},
+    {
+  "id": "5",
+  "title": "Casa con Jardín y Patio - Oportunidad Única",
+  "type": "Casa",
+  "operation": "Venta",
+  "price": 130000,
+  "currency": "USD",
+  "location": {
+    "address": "",
+    "zone": "Zona Residencial",
+    "city": "Buenos Aires"
+  },
+  "features": {
+    "bedrooms": 4,
+    "bathrooms": 2,
+    "area": 180,
+    "parking": 1
+  },
+  "images": [
+    "https://imgur.com/YFltRVY.jpg",
+    "https://imgur.com/0EeHND7.jpg",
+    "https://imgur.com/ofnqL0f.jpg",
+    "https://imgur.com/NOAI3tl.jpg",
+    "https://imgur.com/mgV0kuB.jpg",
+    "https://imgur.com/dnz5jYz.jpg",
+    "https://imgur.com/IqhIGaS.jpg",
+    "https://imgur.com/5Dhr4O5.jpg",
+    "https://imgur.com/ZAMhhO8.jpg",
+    "https://imgur.com/cXuI7Ea.jpg"
+  ],
+  "description": "Hermosa casa con excelente distribución y lista para escriturar. Cuenta con amplia cocina comedor de 7x4 metros con pisos de porcelanato, isla con mesada de granito, anafe y extractor, además de calefactor y aire acondicionado frío/calor. Dispone de 4 dormitorios (uno en suite) con caloventor split, y living en desnivel de dos ambientes de 5x3 metros. La propiedad ofrece jardín de invierno, patio con parrilla, pérgola y lavadero, además de jardín al frente con espacio techado para un auto. Todos los servicios disponibles y apta para crédito. Una oportunidad ideal para quienes buscan comodidad, funcionalidad y espacios para disfrutar en familia.",
+  "featured": true
+},
+    {
+      "id": "6",
+      "title": "Oficina Premium Corporativa",
+      "type": "Oficina",
+      "operation": "Alquiler",
+      "price": 4500,
+      "currency": "USD",
+      "location": {
+        "address": "Bouchard 700",
+        "zone": "Centro",
+        "city": "Buenos Aires"
+      },
+      "features": {
+        "bedrooms": 0,
+        "bathrooms": 4,
+        "area": 400,
+        "parking": 4
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      ],
+      "description": "Planta libre en torre AAA. Vistas al río y la ciudad. Piso técnico, aire acondicionado central, seguridad 24hs y control de accesos.",
+      "featured": false
+    }
+  ]
+}
